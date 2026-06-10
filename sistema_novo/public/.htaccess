@@ -1,0 +1,17 @@
+RewriteEngine On
+RewriteBase /sistema_novo/public/
+
+# NÃO redirecionar pasta assets (CSS, JS, imagens)
+RewriteRule ^assets/ - [L]
+
+# NÃO redirecionar arquivos que existem fisicamente
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# NÃO redirecionar arquivos que existem
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirecionar tudo para index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
